@@ -1,0 +1,47 @@
+{
+  "name": "apiclay-lovable-starter",
+  "version": "1.0.0",
+  "description": "Lovable Vite and React starter template for ApiClay Client Apps (@apiclay/web), with zero secret keys in browser code and a copy-paste 8-tool MCP prompt.",
+  "author": {
+    "name": "ApiClay Team",
+    "email": "hello@apiclay.com",
+    "url": "https://apiclay.com"
+  },
+  "homepage": "https://apiclay.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/apiclay/apiclay-template-lovable.git"
+  },
+  "bugs": {
+    "url": "https://github.com/apiclay/apiclay-template-lovable/issues",
+    "email": "hello@apiclay.com"
+  },
+  "keywords": [
+    "apiclay",
+    "lovable",
+    "vite",
+    "react",
+    "client-apps",
+    "mcp",
+    "rest-api",
+    "ai-app-builder",
+    "starter-template"
+  ],
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@apiclay/web": "^1.0.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.2",
+    "vite": "^5.4.10"
+  }
+}
