@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ApiClay, ApiClayError, validateAppId } from "@apiclay/web";
 
 const INITIAL_APP_ID = import.meta.env.VITE_APICLAY_APP_ID || "";
@@ -17,6 +17,9 @@ function friendlyError(err) {
     if (err.code === "ORIGIN_NOT_ALLOWED") {
       return "Add this site's exact https:// address in https://apiclay.com/dashboard/client-apps.";
     }
+    if (err.code === "APP_PAUSED") {
+      return "This Client App is currently paused by its owner.";
+    }
     return `${err.code}: ${err.message}`;
   }
   return err instanceof Error ? err.message : String(err);
@@ -29,19 +32,25 @@ export default function App() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [output, setOutput] = useState("");
+  const startedAppIdRef = useRef("");
 
   useEffect(() => {
     if (!appId) return;
     try {
+      const cleanId = validateAppId(appId);
       ApiClay.start({
-        appId: validateAppId(appId),
+        appId: cleanId,
         appVersion: "1.0.0",
         storage: "session",
       });
+      startedAppIdRef.current = cleanId;
     } catch {
-      // Wait for valid app_... ID
+      startedAppIdRef.current = "";
     }
-    return () => ApiClay.stop();
+    return () => {
+      startedAppIdRef.current = "";
+      ApiClay.stop();
+    };
   }, [appId]);
 
   async function onSearch(ev) {
@@ -49,11 +58,15 @@ export default function App() {
     setError("");
     setOutput("");
     try {
-      ApiClay.start({
-        appId: validateAppId(appId),
-        appVersion: "1.0.0",
-        storage: "session",
-      });
+      const cleanId = validateAppId(appId);
+      if (startedAppIdRef.current !== cleanId) {
+        ApiClay.start({
+          appId: cleanId,
+          appVersion: "1.0.0",
+          storage: "session",
+        });
+        startedAppIdRef.current = cleanId;
+      }
       setLoading(true);
       const data = await ApiClay.call(route, { q: query });
       setOutput(typeof data === "string" ? data : JSON.stringify(data, null, 2));
@@ -111,13 +124,16 @@ export default function App() {
         </label>
 
         <label>
-          <div style={{ fontWeight: 600, fontSize: 13 }}>Search Query</div>
+          <div style={{ fontWeight: 600, fontSize: 13 }}>Search Query (q)</div>
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="paneer"
             style={{ width: "100%", padding: 8, marginTop: 4 }}
           />
+          <div style={{ fontSize: 12, color: "#64748b", marginTop: 4 }}>
+            Example parameter passed as {"{ q }"}; edit src/App.jsx for routes expecting other parameters.
+          </div>
         </label>
 
         <button

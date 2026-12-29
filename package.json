@@ -1,7 +1,7 @@
 {
   "name": "apiclay-lovable-starter",
   "version": "1.0.0",
-  "description": "Lovable Vite and React starter template for ApiClay Client Apps (@apiclay/web), with zero secret keys in browser code and a copy-paste 8-tool MCP prompt.",
+  "description": "Lovable Vite and React starter template for ApiClay Client Apps (@apiclay/web), with zero secret keys in browser code and a copy-paste MCP prompt.",
   "author": {
     "name": "ApiClay Team",
     "email": "hello@apiclay.com",
