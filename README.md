@@ -1,12 +1,12 @@
 # ApiClay Lovable Starter Template (Vite, React, and `@apiclay/web`)
 
-Build Lovable apps connected to 1,500+ ApiClay APIs with zero backend server and zero secret keys in frontend code, using `@apiclay/web` and a ready-to-paste Lovable MCP prompt.
+Build Lovable apps connected to ApiClay APIs with zero backend server and zero secret keys in frontend code, using `@apiclay/web` and a ready-to-paste Lovable MCP prompt.
 
 ## Overview
 
 Lovable generates full React and Vite frontends quickly, but pasting a secret vendor API key into browser code exposes your credentials to anyone inspecting network requests. With ApiClay MCP and `@apiclay/web`, Lovable discovers real marketplace APIs, creates a scoped Client App with a public `app_...` ID, and calls ApiClay directly from the browser.
 
-- **One platform for 1,500+ APIs:** Connect ApiClay's hosted MCP server (`https://api.apiclay.com/v1/mcp`) once inside Lovable to discover, test, and wire real APIs.
+- **One platform for every API:** Connect ApiClay's hosted MCP server (`https://api.apiclay.com/v1/mcp`) once inside Lovable to discover, test, and wire real APIs.
 - **No backend glue needed:** `@apiclay/web` manages anonymous 7-day device passes, cross-tab per-second pacing, and clean `ApiClayError` handling.
 - **Automatic refunds on failed calls:** Failed upstream API calls refund automatically to your ApiClay account.
 - **Ready-to-paste prompt included:** Copy [`LOVABLE_PROMPT.md`](LOVABLE_PROMPT.md) to guide Lovable through real API discovery and Client App setup without invented endpoints.

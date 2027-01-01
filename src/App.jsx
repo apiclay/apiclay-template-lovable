@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ApiClay, ApiClayError, validateAppId } from "@apiclay/web";
 
+const SAMPLE_APP_ID = "app_YOUR_WEB_APP_ID"; // the value in .env.example
 const INITIAL_APP_ID = import.meta.env.VITE_APICLAY_APP_ID || "";
 const INITIAL_ROUTE = import.meta.env.VITE_APICLAY_ROUTE || "vendor/search";
 
@@ -35,7 +36,7 @@ export default function App() {
   const startedAppIdRef = useRef("");
 
   useEffect(() => {
-    if (!appId) return;
+    if (!appId || appId.trim() === SAMPLE_APP_ID) return;
     try {
       const cleanId = validateAppId(appId);
       ApiClay.start({
@@ -57,6 +58,10 @@ export default function App() {
     ev.preventDefault();
     setError("");
     setOutput("");
+    if (!appId.trim() || appId.trim() === SAMPLE_APP_ID) {
+      setError("Paste your App ID. You can copy it from https://apiclay.com/dashboard/client-apps.");
+      return;
+    }
     try {
       const cleanId = validateAppId(appId);
       if (startedAppIdRef.current !== cleanId) {
@@ -108,7 +113,7 @@ export default function App() {
           <input
             value={appId}
             onChange={(e) => setAppId(e.target.value)}
-            placeholder="app_YOUR_WEB_APP_ID"
+            placeholder={SAMPLE_APP_ID}
             style={{ width: "100%", padding: 8, marginTop: 4 }}
           />
         </label>
